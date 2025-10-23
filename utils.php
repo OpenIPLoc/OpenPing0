@@ -29,7 +29,7 @@ function get_reverse_hostname($ipyard_ip) {
     if ($records && isset($records[0]['target'])) {
         return $records[0]['target'];
     } else {
-        return 'ipyard.com';
+        return null;
     }
 }
 $partCount = count($parts);
@@ -39,7 +39,9 @@ if ($partCount > 1 && strtolower($parts[0]) === 'ip') {
 	{
 		case 'getdns':
 		{
-			echo get_reverse_hostname(rawurldecode($parts[2])) ?? "ipyard.com";
+			$rDNSData = get_reverse_hostname(rawurldecode($parts[2]));
+			if(empty($rDNSData)) http_response_code(204);
+			else echo $rDNSData;
 			exit;
 		}
 		case 'peer':
