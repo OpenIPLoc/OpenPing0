@@ -111,6 +111,7 @@ $anycastPopTrack = false;
 $ip2Number = 114514;
 $nextIpAddress = 'ipyard.com';
 $previousIpAddress = 'ip.ipyard.com';
+$theCountryCode = '';
 
 function generate_neighbor_ips($ip_address)
 {
@@ -312,6 +313,10 @@ function fetch_ipdb_info(string $ip): array
     $nativeIP = $inner['nativeIPStatus'] ?? null;
     $asn_domain = $inner['domain'] ?? null;
     $numericRes = $inner['addressAsTenRadix'] ?? null;
+	$countryCodeWithFilter = $inner['countryCode'] ?? null;
+	// Might be MULTICAST / - / INTERNAL
+	if(empty($countryCodeWithFilter) || strlen($countryCodeWithFilter) != 2) $countryCodeWithFilter = null;
+	else $countryCodeWithFilter = strtolower($countryCodeWithFilter);
 
     $result['ok'] = true;
     $result['data'] = [
@@ -329,6 +334,7 @@ function fetch_ipdb_info(string $ip): array
         'ipAsNum' => $numericRes,
         'raw_inner' => $inner,
         'raw_outer' => $outer,
+		'country_code' => $countryCodeWithFilter,
     ];
 
     return $result;
@@ -358,4 +364,5 @@ if (!empty($fetchResult['ok']) && isset($fetchResult['data'])) {
 	$ip2Number = $fetchResult['data']['ipAsNum'] ?? 114514;
     $broadcast_status = !empty($fetchResult['data']['nativeIPStatus']) && ($fetchResult['data']['nativeIPStatus'] === 'Broadcast' || $fetchResult['data']['nativeIPStatus'] === 'Anycast');
 	$anycastPopTrack = !empty($fetchResult['data']['nativeIPStatus']) && $fetchResult['data']['nativeIPStatus'] === 'Anycast';
+	$theCountryCode = $fetchResult['data']['country_code'] ?? '';
 }

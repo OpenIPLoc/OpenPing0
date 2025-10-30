@@ -1240,7 +1240,7 @@ include_once(__DIR__.'/utils.php');
                         IP 位置
                     </div>
                     <div class="content">
-                        <?php echo $ip_country.' '.$ip_stateOProvince.' '.$ip_city; ?>                        <span class="report" @click="showErrorReport">错误提交</span>
+                        <?php if(!empty($theCountryCode)): ?><img src="/static/images/flags/<?php echo $theCountryCode; ?>.png" alt="" /><?php endif; echo $ip_country.' '.$ip_stateOProvince.' '.$ip_city; ?>                        <span class="report" @click="showErrorReport">错误提交</span>
                     </div>
                 </div>
                 <div class="line asn">
